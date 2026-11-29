@@ -242,7 +242,15 @@ ACCOUNT_USERNAME=... ACCOUNT_PASSWORD=... ACCOUNT_PIN=... REGION=1 BRAND=1 DATA_
   uv run uvicorn kia_connect_bridge.app:main --factory --reload
 ```
 
-The library version is pinned in `pyproject.toml`; Dependabot proposes upgrades as the library ships fixes for Kia's and Hyundai's API changes.
+### Dependencies
+
+[Renovate](https://docs.renovatebot.com) runs daily from `.github/workflows/renovate.yml`, using `renovate.json`, and needs a `RENOVATE_TOKEN` secret: a fine-grained token with read and write access to this repository's contents, issues, pull requests and workflows. (PRs opened with `GITHUB_TOKEN` don't run CI.) It proposes:
+
+- **Image dependencies**: the Python packages pinned in `pyproject.toml` (including the library, as it ships fixes for Kia's and Hyundai's API changes), the base images, and the Python version. All in one PR, so one release. The Python version lives in the `Dockerfile`, `requires-python` and `.python-version`, and Renovate bumps all three together.
+- **Lock file maintenance**: weekly, refreshing `uv.lock` for the dev tools and the dependencies we don't pin.
+- **GitHub Actions**: in a PR of their own that doesn't release.
+
+If an update can't be locked (say, the library needs a newer Python than the image has), Renovate still opens the PR, comments with uv's error, and CI fails. Its Dependency Dashboard issue lists everything pending.
 
 ### Releasing
 
@@ -255,4 +263,4 @@ Every merge to `main` is released. Each pull request needs exactly one of these 
 | `release:patch` | Fixes and dependency upgrades: `1.4.2` → `1.4.3` |
 | `release:none` | No release (docs, CI). Picked up by the next release. |
 
-On merge, CI bumps the newest `vX.Y.Z` tag by the largest label among the pull requests merged since that release, pushes the Docker tags, and creates a GitHub release with notes generated from those pull requests' titles, grouped by label (see `.github/release.yml`). The `version` in `pyproject.toml` isn't used. Dependabot labels its own pull requests.
+On merge, CI bumps the newest `vX.Y.Z` tag by the largest label among the pull requests merged since that release, pushes the Docker tags, and creates a GitHub release with notes generated from those pull requests' titles, grouped by label (see `.github/release.yml`). The `version` in `pyproject.toml` isn't used. Renovate labels its own pull requests.

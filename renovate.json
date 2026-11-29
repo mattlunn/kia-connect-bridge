@@ -1,0 +1,63 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Run by .github/workflows/renovate.yml.",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/London",
+  "labels": [
+    "dependencies"
+  ],
+  "separateMajorMinor": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "requires-python follows the image's Python, alongside .python-version",
+      "managerFilePatterns": [
+        "/^pyproject\\.toml$/"
+      ],
+      "matchStrings": [
+        "requires-python = \">=(?<currentValue>\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "python",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Everything in the image ships in one PR, and so one release",
+      "matchManagers": [
+        "pep621",
+        "dockerfile",
+        "pyenv",
+        "custom.regex"
+      ],
+      "groupName": "image dependencies",
+      "addLabels": [
+        "release:patch"
+      ]
+    },
+    {
+      "description": "Refreshes uv.lock, including the dev tools and dependencies we don't pin",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "addLabels": [
+        "release:patch"
+      ]
+    },
+    {
+      "description": "Actions don't change the image, so they don't release",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "addLabels": [
+        "release:none"
+      ]
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": true
+  }
+}

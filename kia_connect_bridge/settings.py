@@ -17,7 +17,7 @@ class Settings:
     data_dir: Path
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             username=os.environ["ACCOUNT_USERNAME"],
             password=os.environ["ACCOUNT_PASSWORD"],

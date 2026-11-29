@@ -11,6 +11,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
+      # The Python the image ships is the only one the bridge runs on, so requires-python
+      # and .python-version must match it. A lower floor makes uv lock for Pythons we
+      # never run, which blocks (and Dependabot silently skips) any library bump that
+      # drops one of them. When Dependabot bumps the image, bump these in the same PR.
+      - name: Check the Python versions match the Dockerfile
+        run: |
+          image=$(sed -nE 's/^FROM python:([0-9]+\.[0-9]+).*/\1/p' Dockerfile)
+          floor=$(sed -nE 's/^requires-python = ">=([0-9]+\.[0-9]+)"$/\1/p' pyproject.toml)
+          pinned=$(cat .python-version)
+
+          if [ "$image" != "$floor" ] || [ "$image" != "$pinned" ]; then
+            echo "::error::Dockerfile uses Python $image, but requires-python is >=$floor and .python-version is $pinned. Make all three match."
+            exit 1
+          fi
       - run: uv sync --locked
       - run: uv run ruff check
       - run: uv run ruff format --check

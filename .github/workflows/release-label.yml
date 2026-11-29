@@ -15,7 +15,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-        # Read the labels now rather than from the event payload. Dependabot adds its
+        # Read the labels now rather than from the event payload. Renovate adds its
         # labels just after opening the PR, so the `opened` payload has none, and a
         # re-run would replay that same empty payload.
         run: |

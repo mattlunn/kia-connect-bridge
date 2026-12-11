@@ -7,10 +7,10 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.15"
 dependencies = [
-    "fastapi==0.165.0",
-    "hyundai-kia-connect-api==5.4.4",
+    "fastapi==0.167.0",
+    "hyundai-kia-connect-api==5.5.1",
     "requests",
-    "uvicorn==0.55.0",
+    "uvicorn==0.56.0",
 ]
 
 [dependency-groups]

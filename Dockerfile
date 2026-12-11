@@ -1,6 +1,6 @@
 FROM python:3.15-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /bin/uv
 
 # The environment belongs to the bridge user, so entrypoint.sh can install a different
 # library version into it at startup.

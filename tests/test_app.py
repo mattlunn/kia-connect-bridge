@@ -106,7 +106,9 @@ def test_set_charge_limits_passes_ac_and_dc(client, manager):
 
 
 def test_invalid_body_is_422(client):
-    response = client.post(f"/vehicles/{VEHICLE_ID}/start_climate", json={"set_temp": "hot"})
+    response = client.post(
+        f"/vehicles/{VEHICLE_ID}/start_climate", json={"set_temp": {"value": 21}}
+    )
 
     assert response.status_code == 422
     assert response.json()["data"] is None

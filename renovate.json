@@ -25,7 +25,7 @@
   ],
   "packageRules": [
     {
-      "description": "Everything in the image ships in one PR, and so one release",
+      "description": "Everything in the image comes in one PR",
       "matchManagers": [
         "pep621",
         "dockerfile",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "description": "Actions don't change the image, so they don't release",
+      "description": "Actions don't change the image, so they don't need a release",
       "matchManagers": [
         "github-actions"
       ],

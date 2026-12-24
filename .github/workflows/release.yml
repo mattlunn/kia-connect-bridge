@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          version=$(python3 .github/scripts/release.py version "$VERSION")
+          version=$(python3 .github/scripts/next-version.py "$VERSION")
           echo "Releasing $version" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@v10.4.2
@@ -60,7 +60,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: python3 .github/scripts/release.py publish "$VERSION"
+        run: |
+          sdk=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("uv.lock", "rb"))["package"] if p["name"] == "hyundai-kia-connect-api"))')
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes \
+            --notes "Ships with hyundai-kia-connect-api $sdk. Docker: \`mattlunn/kia-connect-bridge:$VERSION\`"
       - uses: peter-evans/dockerhub-description@v5
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
@@ -68,7 +71,3 @@ jobs:
           repository: mattlunn/kia-connect-bridge
           short-description: ${{ github.event.repository.description }}
           enable-url-completion: true
-
-  draft:
-    needs: release
-    uses: ./.github/workflows/draft-release.yml

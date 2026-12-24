@@ -1,4 +1,4 @@
-"""Prints the version to release: next-version.py [VERSION]
+"""Prints the version to release, or nothing if there's none: next-version.py [VERSION]
 
 It comes from the largest release:major/minor/patch label among the pull requests merged
 since the last release. Anything on main that can't be accounted for is an error, not
@@ -109,22 +109,19 @@ def next_version() -> str | None:
     }[level]
 
 
-def version_to_release(requested: str) -> str:
+def version_to_release(requested: str) -> str | None:
     if requested:
         if parse(requested) <= parse(latest_version()):
             raise Failure(f"{requested} isn't newer than {latest_version()}")
 
         return requested
 
-    if version := next_version():
-        return version
-
-    raise Failure(f"Nothing to release since v{latest_version()}")
+    return next_version()
 
 
 def main() -> int:
     try:
-        print(version_to_release("".join(sys.argv[1:]).strip()))
+        print(version_to_release("".join(sys.argv[1:]).strip()) or "")
     except Failure as error:
         print(f"::error::{error}", file=sys.stderr)
         return 1

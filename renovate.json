@@ -8,7 +8,8 @@
   "labels": [
     "dependencies"
   ],
-  "separateMajorMinor": false,
+  "minimumReleaseAge": "2 days",
+  "automergeStrategy": "merge-commit",
   "customManagers": [
     {
       "customType": "regex",
@@ -55,6 +56,18 @@
       "addLabels": [
         "release:none"
       ]
+    },
+    {
+      "description": "Merged once the required checks pass. Majors are left to review, and image updates need testing against a real car.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "automerge": true
     }
   ],
   "lockFileMaintenance": {

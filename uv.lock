@@ -173,7 +173,7 @@ wheels = [
 
 [[package]]
 name = "hyundai-kia-connect-api"
-version = "5.7.0"
+version = "5.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
@@ -182,9 +182,9 @@ dependencies = [
     { name = "requests" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4e/51/5c1aab82027b7aaa43daedbcd37eb8cb10231a8d817e1a8b95595c958a4a/hyundai_kia_connect_api-5.7.0.tar.gz", hash = "sha256:49a8ca2152cc1a3bdad926482b8755d37cac1898f55060cb064e5d2567a8194b", size = 592566, upload-time = "2026-12-23T06:22:05.752Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/12/64/8e515ac6805c8a044d6f7eddc3f2d08b0d2ff6d963973833e2a21488014d/hyundai_kia_connect_api-5.8.0.tar.gz", hash = "sha256:654b6b623075d6dcb6aa9f57c745b2a3d6c00e3a68979cc18d8a52766f98d0b6", size = 601770, upload-time = "2026-12-24T06:31:12.909Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/e3/ca278cc19aa18c7860d1689a41cbc86811cfcdd052c429f74dc9b27061df/hyundai_kia_connect_api-5.7.0-py3-none-any.whl", hash = "sha256:a9daf8cbba5f3cf0aefd3aafa7792888d71522094da155c492e59ff0a19225b8", size = 327576, upload-time = "2026-12-23T06:22:04.09Z" },
+    { url = "https://files.pythonhosted.org/packages/72/82/1b1ee6dfcaf15a8d2918b5c2cb15c0278f34b853f36b16043bb9a1a65c0d/hyundai_kia_connect_api-5.8.0-py3-none-any.whl", hash = "sha256:d9d8b8158e75e780062a4a13a80cc9000b26a430ebbb4603c2e06a85e7233f7b", size = 329570, upload-time = "2026-12-24T06:31:11.225Z" },
 ]
 
 [[package]]
@@ -226,7 +226,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = "==0.168.4" },
-    { name = "hyundai-kia-connect-api", specifier = "==5.7.0" },
+    { name = "hyundai-kia-connect-api", specifier = "==5.8.0" },
     { name = "requests" },
     { name = "uvicorn", specifier = "==0.58.0" },
 ]

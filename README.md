@@ -244,15 +244,17 @@ ACCOUNT_USERNAME=... ACCOUNT_PASSWORD=... ACCOUNT_PIN=... REGION=1 BRAND=1 DATA_
 
 ### Dependencies
 
-[Renovate](https://docs.renovatebot.com) runs daily from `.github/workflows/renovate.yml`, using `renovate.json`, and needs a `RENOVATE_TOKEN` secret: a fine-grained token with read and write access to this repository's contents, issues, pull requests and workflows. (PRs opened with `GITHUB_TOKEN` don't run CI.) It proposes:
+[Renovate](https://docs.renovatebot.com) runs daily from `.github/workflows/renovate.yml`, using `renovate.json`, and needs a `RENOVATE_TOKEN` secret: a fine-grained token with read and write access to this repository's contents, issues, pull requests and workflows. (PRs opened with `GITHUB_TOKEN` don't run CI.) It waits until an update is 2 days old, and puts major updates in pull requests of their own. It proposes:
 
 - **Image dependencies**: the Python packages pinned in `pyproject.toml` (including the library, as it ships fixes for Kia's and Hyundai's API changes), the base images, and the Python version. All in one PR. The Python version lives in the `Dockerfile`, `requires-python` and `.python-version`, and Renovate bumps all three together.
 - **Lock file maintenance**: weekly, refreshing `uv.lock` for the dev tools and the dependencies we don't pin.
-- **GitHub Actions**: in a PR of their own that doesn't release.
+- **GitHub Actions**: in a PR of their own that doesn't release. Merged automatically once the checks pass, except majors.
 
 If an update can't be locked (say, the library needs a newer Python than the image has), Renovate still opens the PR, comments with uv's error, and CI fails. Its Dependency Dashboard issue lists everything pending.
 
 ### Releasing
+
+The tests here use a fake Kia API, so image updates aren't merged automatically from this repository. A private weekly job tests them against a real car, then merges and releases them.
 
 Merging to `main` doesn't release anything. Each pull request needs exactly one of these labels, which a check enforces:
 

@@ -22,6 +22,10 @@ dev = [
 
 [tool.uv]
 package = false
+# Renovate's minimumReleaseAge doesn't cover indirect dependencies, so uv waits too.
+exclude-newer = "2 days"
+# Its fixes for Kia's and Hyundai's API changes can be urgent, so allow bumping it by hand.
+exclude-newer-package = { hyundai-kia-connect-api = false }
 
 [tool.ruff]
 line-length = 100

@@ -125,7 +125,7 @@ wheels = [
 
 [[package]]
 name = "fastapi"
-version = "0.168.4"
+version = "0.170.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -136,9 +136,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz", hash = "sha256:20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a", size = 569264, upload-time = "2026-12-21T14:34:56.817Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/35/89/33e23bac180967ee06c8e160149ca753f8850057a3b1a3b49f5bd7962ffc/fastapi-0.170.1.tar.gz", hash = "sha256:b193cbcdd04fb9ceaab462039042ac651277c4bd9d03f9ad60b909f9c56607c9", size = 582134, upload-time = "2026-12-28T18:23:03.978Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/39/36/29dcafbb49f78f9aa9b421c2f3594de4490cff8e69edeb464cdf4ce4b2ae/fastapi-0.168.4-py3-none-any.whl", hash = "sha256:93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66", size = 165487, upload-time = "2026-12-21T14:34:55.367Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/ae/d3f3187ab0729655d8a0bff579a3f7fd390689c8e1107b5d685f8e030b15/fastapi-0.170.1-py3-none-any.whl", hash = "sha256:25253ed7e676f31d5d5b3992e106407feae8b679667a54630b7fee7c476b80d0", size = 170460, upload-time = "2026-12-28T18:23:02.631Z" },
 ]
 
 [[package]]
@@ -180,7 +180,7 @@ wheels = [
 
 [[package]]
 name = "hyundai-kia-connect-api"
-version = "5.8.0"
+version = "5.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
@@ -189,9 +189,9 @@ dependencies = [
     { name = "requests" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/64/8e515ac6805c8a044d6f7eddc3f2d08b0d2ff6d963973833e2a21488014d/hyundai_kia_connect_api-5.8.0.tar.gz", hash = "sha256:654b6b623075d6dcb6aa9f57c745b2a3d6c00e3a68979cc18d8a52766f98d0b6", size = 601770, upload-time = "2026-12-24T06:31:12.909Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4d/09/76705374821248b8e5aa27f27fe69c98cf2403cabdc974b6140d0d77e03d/hyundai_kia_connect_api-5.12.1.tar.gz", hash = "sha256:6fc35195e405304e06db6e616649a9d8b630c9da1f099730c8d1746b489778ee", size = 635054, upload-time = "2026-12-29T07:30:35.35Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/82/1b1ee6dfcaf15a8d2918b5c2cb15c0278f34b853f36b16043bb9a1a65c0d/hyundai_kia_connect_api-5.8.0-py3-none-any.whl", hash = "sha256:d9d8b8158e75e780062a4a13a80cc9000b26a430ebbb4603c2e06a85e7233f7b", size = 329570, upload-time = "2026-12-24T06:31:11.225Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/27/b9462428adcc5ff4dc34370725d2437820de822815cc17fd26b15588c53e/hyundai_kia_connect_api-5.12.1-py3-none-any.whl", hash = "sha256:395f59d8ee2b8c886b6cdfa816e5f1acbad03e4cfde9c2d6fbb7d3ce72d9090e", size = 341770, upload-time = "2026-12-29T07:30:33.597Z" },
 ]
 
 [[package]]
@@ -232,8 +232,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", specifier = "==0.168.4" },
-    { name = "hyundai-kia-connect-api", specifier = "==5.8.0" },
+    { name = "fastapi", specifier = "==0.170.1" },
+    { name = "hyundai-kia-connect-api", specifier = "==5.12.1" },
     { name = "requests" },
     { name = "uvicorn", specifier = "==0.58.0" },
 ]
